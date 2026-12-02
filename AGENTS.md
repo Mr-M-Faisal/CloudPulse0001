@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## CloudPulse architecture
+
+- Keep CloudPulse in the existing repository root and use its TanStack Start edge-compatible app foundation; the uploaded Next.js/Express/Node/MongoDB/AWS stack is not directly runnable in this fixed Lovable runtime, so later phases must be adapted or moved to a compatible environment.
