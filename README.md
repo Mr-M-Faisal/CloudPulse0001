@@ -1,6 +1,14 @@
-# Welcome to your Lovable project
+# CloudPulse
 
-This project was built with [Lovable](https://lovable.dev).
+CloudPulse is a website and API monitoring workspace built on the existing Lovable application foundation.
+
+## Project folders
+
+- `frontend/` — browser-facing dashboard and interface.
+- `backend/` — shared validation and future edge-compatible server logic.
+- `src/routes/` — TanStack route entry points for the single hosted app.
+
+The frontend and backend folders are code areas inside one app, not separate Next.js and Express services. The current dashboard is a preview; saved accounts and live monitoring are still being connected.
 
 ## Build with Lovable
 

@@ -4,13 +4,13 @@
 
 ## Current-state review
 
-- The existing repository root is the project root; there is no separate `CloudPulse/` directory or existing frontend/backend/worker workspace.
+- The existing repository root is the single project root. Top-level `frontend/` and `backend/` folders now separate browser-facing views from shared/server-side logic; TanStack route entry points and hosting configuration stay under `src/` and the repository root.
 - The repository is a Lovable TanStack Start starter. Its frontend uses React and TypeScript, with Tailwind CSS and a component library already present.
 - Its Vite/Nitro configuration targets a Cloudflare-compatible edge runtime. This is not a standard Node.js server runtime.
 - Recharts and Zod are already installed, so the planned charts and data validation do not currently require additional packages.
 - The package setup has a `bun.lock` and does not have the requested npm workspaces or a `package-lock.json`.
 - The current source contains the starter home-page placeholder. It does not contain CloudPulse monitors, authentication, a database connection, a REST API, or a monitoring worker.
-- No backend service is connected. The local project setup is therefore only a frontend foundation, not a completed CloudPulse setup.
+- Lovable Cloud is connected. CloudPulse database tables, authentication screens, and live monitoring functions are not yet implemented.
 
 ## Compatibility finding
 
@@ -18,14 +18,15 @@ The supplied blueprint specifies Next.js, Express, a Node.js worker, MongoDB Atl
 
 ## Recommended architecture for this repository
 
-This is the compatible in-project direction, not permission to begin Phase 1 or activate services:
+This is the compatible in-project direction selected by the user:
 
 1. **One repository:** Keep the existing repository root as the single CloudPulse project. Do not create a duplicate nested `CloudPulse/` folder or separate repositories.
-2. **Web app:** Continue with the existing TanStack Start, React, TypeScript, and Tailwind foundation. Use the existing Recharts and Zod packages when dashboard charts and validation are reached.
-3. **Application requests:** Keep in-app server logic within TanStack Start. If the agreed product still needs a versioned REST API, preserve the `/api/v1` prefix with supported server routes and authenticate every private operation.
-4. **Authentication and persistent data:** If the user approves implementation of these features, connect Lovable Cloud before writing authentication or database code. This changes the original MongoDB choice, so confirm the adapted architecture at the phase boundary before implementation.
-5. **Scheduled checks:** The monitoring scheduler/worker is not present. Its runtime and scheduling provider must be selected and checked for compatibility when Phase 4 is approved; do not add a Node-only worker to this edge app by assumption.
-6. **Notifications and hosting:** Email delivery and production hosting remain unselected. Do not configure Amazon SES, deploy to AWS, or create paid resources without explicit approval.
+2. **Separate code areas:** Use top-level `frontend/` for browser-facing views and `backend/` for shared schemas and edge-compatible server logic. Keep TanStack route entry points in `src/routes/`; these folders are not independently deployed applications.
+3. **Web app:** Continue with the existing TanStack Start, React, TypeScript, and Tailwind foundation. Use the existing Recharts and Zod packages when dashboard charts and validation are reached.
+4. **Application requests:** Keep in-app server logic within TanStack Start. If the agreed product still needs a versioned REST API, preserve the `/api/v1` prefix with supported server routes and authenticate every private operation.
+5. **Authentication and persistent data:** Lovable Cloud is connected for authentication and persistent data. User-authorized profile data will be limited to display name and user-specific preferences; use owner-scoped access policies.
+6. **Scheduled checks:** The monitoring scheduler/worker is not present. Its runtime and scheduling provider must be selected and checked for compatibility during implementation; do not add a Node-only worker to this edge app by assumption.
+7. **Notifications and hosting:** Email delivery and production hosting remain unselected. Do not configure Amazon SES, deploy to AWS, or create paid resources without explicit approval.
 
 ## Responsibilities and communication
 
@@ -48,7 +49,7 @@ The user-facing API inventory in the brief can remain a starting contract: authe
 
 ## Phase 0 outcome and next step
 
-The starter already provides a usable frontend foundation, but CloudPulse itself is not set up. Phase 1 is the next planned phase, adapted to the existing platform rather than recreating the app as Next.js/Express workspaces. Work on Phase 1 remains paused until the user approves moving forward and the platform-compatible architecture is accepted.
+The starter provides the app foundation, and the user selected the Lovable-compatible architecture and asked to proceed through all phases. The frontend/backend folders and dashboard preview are being built first; authentication and persistence follow after the profile model and Cloud setup are applied.
 
 ## Files changed in Phase 0
 

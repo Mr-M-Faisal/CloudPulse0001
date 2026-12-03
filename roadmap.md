@@ -1,10 +1,10 @@
 # CloudPulse Roadmap
 
-**Updated scope:** The user has requested completion through all phases and separate frontend/backend folders. The repository has a fixed TanStack edge runtime, so the exact standalone Next.js/Express/MongoDB layout is not directly compatible; the deployment path is awaiting the user's choice.
+**Current scope:** The user requested completion through all phases, separate frontend/backend folders, and confirmed the Lovable-compatible path. Keep one TanStack edge app; use Lovable Cloud rather than a standalone Express/MongoDB service. AWS deployment and paid resources still require cost/resource approval.
 
 - [x] **Phase 0 — Planning and architecture:** Inspect the starter, record the platform mismatch, document the compatible direction, and identify the next phase.
-- [ ] **Phase 1 — Adapted project setup:** Organize frontend/backend areas within the existing TanStack Start app, or revise the target if the user chooses the original stack elsewhere. Waiting for the architecture choice.
-- [ ] **Phase 2 — Data and authentication:** Decide and implement persistent data/authentication on the approved platform; Cloud setup is a prerequisite.
+- [ ] **Phase 1 — Adapted project setup (in progress):** Organize frontend and backend code in separate folders while keeping the existing TanStack Start app as the single deployable project.
+- [ ] **Phase 2 — Data and authentication:** Lovable Cloud is connected. Add email/password plus managed social sign-in, with minimal profiles for display names and user-specific preferences.
 - [ ] **Phase 3 — Monitor management:** Add and manage owned monitor records and settings.
 - [ ] **Phase 4 — Scheduled monitoring:** Select a compatible scheduler, implement safe checks and failure confirmation, and test the worker flow.
 - [ ] **Phase 5 — Uptime and incidents:** Calculate uptime and response-time metrics and manage incident transitions.
@@ -15,4 +15,4 @@
 - [ ] **Phase 10 — Containers and CI:** Add only deployment automation compatible with the approved runtime.
 - [ ] **Phase 11 — Production launch:** Revisit hosting and costs; do not deploy or create paid AWS resources without explicit approval.
 
-**Open items:** Architecture choice is pending. The user profile-data answer is also needed before authentication schema/code. AWS production deployment and any paid resources still require an explicit cost/resource approval.
+**Open item:** AWS production deployment and any paid resources still require an explicit cost/resource approval. Scheduled check cadence remains to be chosen before Phase 4.

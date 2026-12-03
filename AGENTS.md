@@ -31,4 +31,4 @@ use the editor.
 
 ## CloudPulse architecture
 
-- Keep CloudPulse in the existing repository root and use its TanStack Start edge-compatible app foundation; the uploaded Next.js/Express/Node/MongoDB/AWS stack is not directly runnable in this fixed Lovable runtime, so later phases must be adapted or moved to a compatible environment.
+- Keep CloudPulse in the existing repository root with top-level `frontend/` and `backend/` code areas, while TanStack route/config entry points remain in `src/`; this separates responsibilities without introducing standalone Next.js/Express/Node services the fixed edge runtime cannot run.
