@@ -8,18 +8,23 @@ import {
   Cloud,
   Globe,
   LayoutDashboard,
+  LogOut,
   Plus,
   Server,
   ShieldCheck,
   Trash2,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { User } from "@supabase/supabase-js";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
 
 import { monitorInputSchema, type MonitorInput } from "../backend/monitor-schema";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
 
 type DashboardView = "overview" | "monitors" | "incidents" | "status";
 
@@ -35,11 +40,25 @@ const navigation: Array<{ id: DashboardView; label: string; icon: LucideIcon }> 
   { id: "status", label: "Status pages", icon: ChartNoAxesCombined },
 ];
 
-export function CloudPulseDashboard() {
+export function CloudPulseDashboard({ user }: { user: User }) {
   const [view, setView] = useState<DashboardView>("overview");
   const [drafts, setDrafts] = useState<DraftMonitor[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [notice, setNotice] = useState("");
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  async function handleSignOut() {
+    setNotice("");
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setNotice("Sign out could not be completed. Please try again.");
+      return;
+    }
+    await router.navigate({ to: "/", replace: true });
+  }
 
   function startAddingMonitor() {
     setView("monitors");
@@ -86,14 +105,18 @@ export function CloudPulseDashboard() {
           <span className="size-2 rounded-full bg-warning" />
           Setup in progress
         </div>
+        <AccountControl user={user} onSignOut={handleSignOut} />
       </aside>
 
       <div className="min-w-0">
         <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3 sm:px-6 lg:hidden">
           <Brand compact />
-          <Badge variant="outline" className="border-warning/40 bg-warning/15 text-warning-foreground">
-            Preview
-          </Badge>
+          <div className="flex items-center gap-2">
+            <Badge variant="outline" className="border-warning/40 bg-warning/15 text-warning-foreground">
+              Preview
+            </Badge>
+            <AccountControl user={user} onSignOut={handleSignOut} compact />
+          </div>
         </header>
 
         <div className="border-b border-border bg-card px-3 py-2 lg:hidden">
@@ -107,7 +130,7 @@ export function CloudPulseDashboard() {
               <div>
                 <p className="text-sm font-semibold">Preview workspace</p>
                 <p className="text-sm text-muted-foreground">
-                  Drafts stay in this session. Live checks and saved accounts are not connected yet.
+                  Drafts stay in this session. Live checks are not running yet.
                 </p>
               </div>
             </div>
@@ -181,6 +204,48 @@ function Brand({ compact = false }: { compact?: boolean }) {
         <p className="text-lg font-bold leading-5">CloudPulse</p>
         {!compact ? <p className="mt-1 text-xs text-muted-foreground">Service health, made clear</p> : null}
       </div>
+    </div>
+  );
+}
+
+function AccountControl({
+  user,
+  onSignOut,
+  compact = false,
+}: {
+  user: User;
+  onSignOut: () => void;
+  compact?: boolean;
+}) {
+  const rawDisplayName = user.user_metadata["display_name"];
+  const displayName =
+    typeof rawDisplayName === "string" && rawDisplayName.trim().length > 0
+      ? rawDisplayName.trim()
+      : user.email?.split("@")[0] ?? "Account";
+  const accountDetail = compact ? displayName : user.email ?? "Signed in";
+
+  return (
+    <div className={compact ? "flex min-w-0 items-center gap-1" : "mt-4 flex min-w-0 items-center gap-2 border-t border-border pt-4"}>
+      {!compact ? (
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-chart-3/10 text-sm font-semibold text-chart-3">
+          {displayName.slice(0, 1).toUpperCase()}
+        </span>
+      ) : null}
+      <div className="min-w-0 flex-1">
+        {!compact ? <p className="truncate text-sm font-semibold">{displayName}</p> : null}
+        <p className="truncate text-xs text-muted-foreground">{accountDetail}</p>
+      </div>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label="Sign out"
+        title="Sign out"
+        onClick={() => void onSignOut()}
+        className="shrink-0"
+      >
+        <LogOut aria-hidden="true" className="size-4" />
+      </Button>
     </div>
   );
 }

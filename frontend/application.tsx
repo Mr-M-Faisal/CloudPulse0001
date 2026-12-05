@@ -1,0 +1,31 @@
+import { Activity } from "lucide-react";
+
+import { AuthScreen } from "./auth-screen";
+import { AuthProvider, useAuthState } from "./auth-provider";
+import { CloudPulseDashboard } from "./dashboard";
+
+export function CloudPulseApp() {
+  return (
+    <AuthProvider>
+      <AccountAwareWorkspace />
+    </AuthProvider>
+  );
+}
+
+function AccountAwareWorkspace() {
+  const { ready, user } = useAuthState();
+
+  if (!ready) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-background" aria-label="Loading CloudPulse">
+        <div className="flex items-center gap-3 text-muted-foreground">
+          <Activity aria-hidden="true" className="size-5 animate-pulse text-primary" />
+          <span className="text-sm font-medium">Opening your workspace…</span>
+        </div>
+      </main>
+    );
+  }
+
+  if (!user) return <AuthScreen />;
+  return <CloudPulseDashboard user={user} />;
+}

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { CloudPulseDashboard } from "../../frontend/dashboard";
+import { CloudPulseApp } from "../../frontend/application";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,5 +19,5 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: CloudPulseDashboard,
+  component: CloudPulseApp,
 });
