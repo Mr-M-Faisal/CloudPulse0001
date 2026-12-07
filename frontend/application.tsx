@@ -1,15 +1,11 @@
 import { Activity } from "lucide-react";
 
 import { AuthScreen } from "./auth-screen";
-import { AuthProvider, useAuthState } from "./auth-provider";
+import { useAuthState } from "./auth-provider";
 import { CloudPulseDashboard } from "./dashboard";
 
 export function CloudPulseApp() {
-  return (
-    <AuthProvider>
-      <AccountAwareWorkspace />
-    </AuthProvider>
-  );
+  return <AccountAwareWorkspace />;
 }
 
 function AccountAwareWorkspace() {

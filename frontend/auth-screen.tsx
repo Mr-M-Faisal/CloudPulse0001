@@ -98,8 +98,8 @@ export function AuthScreen() {
   const isSignUp = mode === "sign-up";
 
   return (
-    <main className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(400px,0.95fr)]">
-      <section className="flex min-h-64 flex-col justify-between bg-secondary/55 px-6 py-6 sm:px-10 sm:py-8 lg:min-h-screen lg:px-14 lg:py-12">
+    <main className="flex min-h-screen flex-col bg-background lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(400px,0.95fr)]">
+      <section className="order-2 flex min-h-0 flex-col justify-between bg-sidebar px-6 py-6 sm:px-10 sm:py-8 lg:order-1 lg:min-h-screen lg:px-14 lg:py-12">
         <div className="flex items-center gap-3">
           <div className="flex size-11 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <Activity aria-hidden="true" className="size-5" strokeWidth={2.5} />
@@ -138,7 +138,7 @@ export function AuthScreen() {
         <p className="hidden text-xs text-muted-foreground lg:block">A calm view of what’s up, what’s changed, and what needs attention.</p>
       </section>
 
-      <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-12">
+      <section className="order-1 flex items-center justify-center px-5 py-5 sm:px-10 sm:py-8 lg:order-2 lg:px-12 lg:py-10">
         <div className="w-full max-w-md">
           <p className="mb-2 text-sm font-medium text-muted-foreground">Workspace access</p>
           <h2 className="text-3xl font-semibold">{isSignUp ? "Create your account" : "Welcome back"}</h2>
@@ -175,7 +175,7 @@ export function AuthScreen() {
             </Button>
           </div>
 
-          <div className="mt-5 grid gap-3">
+          <div className="mt-5 grid gap-3 min-[560px]:grid-cols-2">
             <Button
               type="button"
               variant="outline"
@@ -254,7 +254,7 @@ export function AuthScreen() {
             </Button>
           </form>
 
-          <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">
+          <p className="mt-5 hidden text-center text-xs leading-5 text-muted-foreground sm:block">
             By continuing, you agree to use CloudPulse responsibly and only monitor services you’re authorized to check.
           </p>
         </div>
