@@ -1,0 +1,17 @@
+# Client-side local configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies and Next.js generated files
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Local logs and tooling
+*.log
+.vercel/
+.turbo/
+.cache/

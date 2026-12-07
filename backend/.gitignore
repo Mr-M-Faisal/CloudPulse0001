@@ -1,0 +1,25 @@
+# Server-side secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Credentials, private keys, and local data
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+.aws/
+secrets/
+mongodb-data/
+data/db/
+*.sqlite
+*.sqlite3
+
+# Generated backend files
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
