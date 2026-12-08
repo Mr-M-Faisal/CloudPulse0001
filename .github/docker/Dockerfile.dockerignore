@@ -1,0 +1,16 @@
+.git
+.github/*
+!.github/patches
+!.github/patches/**
+**/.env
+**/.env.*
+**/*.env
+**/node_modules
+**/.output
+**/.wrangler
+**/.tanstack
+**/.nitro
+**/dist
+**/*.log
+backend/test
+frontend/test

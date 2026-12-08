@@ -1,0 +1,72 @@
+name: CloudPulse CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build, lint, and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - name: Install frozen dependencies
+        run: bun install --frozen-lockfile
+      - name: Generate routes and build the app
+        run: |
+          bun run build
+          node --check frontend/routeTree.gen.js
+      - name: Lint
+        run: bun run lint
+      - name: Run automated tests
+        run: bun run test
+
+  containers:
+    name: Docker build and Compose smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_FILE: ".github/docker/compose.yaml:.github/docker/compose.ci.yaml"
+      COMPOSE_PROJECT_NAME: cloudpulse-ci
+      CLOUDPULSE_IMAGE: cloudpulse:ci
+      CLOUDPULSE_ENV_FILE: backend/config/.env.ci.local
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure disposable services
+        run: |
+          umask 077
+          cat > "$CLOUDPULSE_ENV_FILE" <<'EOF'
+          MONGODB_URI=mongodb://mongo:27017
+          MONGODB_DATABASE=cloudpulse_ci
+          BETTER_AUTH_URL=http://localhost:3000
+          EOF
+          printf 'BETTER_AUTH_SECRET=%s\n' "$(openssl rand -hex 32)" >> "$CLOUDPULSE_ENV_FILE"
+      - name: Validate and start Compose
+        run: |
+          docker compose --project-directory . config --quiet
+          docker compose --project-directory . up --build --detach --wait --wait-timeout 120
+      - name: Check the web and worker runtime
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:3000/api/v1/health/live
+          curl --fail --silent --show-error http://127.0.0.1:3000/api/v1/health/ready
+          test "$(docker compose --project-directory . exec -T web id -u)" != "0"
+          test "$(docker compose --project-directory . exec -T worker id -u)" != "0"
+          docker compose --project-directory . exec -T worker node backend/monitoring/monitor-worker.js --once
+      - name: Collect diagnostics
+        if: failure()
+        run: |
+          docker compose --project-directory . ps --all
+          docker compose --project-directory . logs --tail 100
+      - name: Remove test containers
+        if: always()
+        run: docker compose --project-directory . down --volumes

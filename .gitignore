@@ -12,9 +12,15 @@ dist
 dist-ssr
 .output
 .vinxi
-.tanstack/**
+.tanstack/
 .nitro
 *.local
+
+# Ignore private environment files at every level, including frontend/ and backend/.
+.env
+.env.*
+*.env
+!/backend/config/.env.example
 
 # Wrangler / Cloudflare
 .wrangler/

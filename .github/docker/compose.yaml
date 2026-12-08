@@ -1,0 +1,30 @@
+services:
+  web:
+    image: ${CLOUDPULSE_IMAGE:-cloudpulse:local}
+    build:
+      context: .
+      dockerfile: .github/docker/Dockerfile
+    pull_policy: build
+    env_file: ${CLOUDPULSE_ENV_FILE:-backend/config/.env.local}
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:${CLOUDPULSE_PORT:-3000}:3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    restart: unless-stopped
+  worker:
+    image: ${CLOUDPULSE_IMAGE:-cloudpulse:local}
+    pull_policy: never
+    env_file: ${CLOUDPULSE_ENV_FILE:-backend/config/.env.local}
+    command: ["node", "backend/monitoring/monitor-worker.js"]
+    restart: unless-stopped

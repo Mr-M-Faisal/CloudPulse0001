@@ -1,0 +1,15 @@
+diff --git a/dist/esm/start-router-plugin/route-tree-footer.js b/dist/esm/start-router-plugin/route-tree-footer.js
+index c1d4a16ca1e867a5a512cbafcf084857fa96115e..1321ae787e9224fcb6a6d20983c79c08440bb691 100644
+--- a/dist/esm/start-router-plugin/route-tree-footer.js
++++ b/dist/esm/start-router-plugin/route-tree-footer.js
+@@ -30,6 +30,10 @@ function buildRouteTreeFileFooter(opts) {
+ }
+ function buildRouteTreeFileFooterFromConfig(opts) {
+ 	const { startConfig, resolvedStartConfig } = opts.getConfig();
++	if (startConfig.router.disableTypes) {
++		const footer = startConfig.router.routeTreeFileFooter;
++		return typeof footer === "function" ? footer() : footer ?? [];
++	}
+ 	return buildRouteTreeFileFooter({
+ 		generatedRouteTreePath: opts.generatedRouteTreePath,
+ 		startFilePath: resolvedStartConfig.startFilePath,
