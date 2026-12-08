@@ -45,7 +45,7 @@
     },
   },
   "patchedDependencies": {
-    "@tanstack/start-plugin-core@1.171.50": ".github/patches/@tanstack%2Fstart-plugin-core@1.171.50.patch",
+    "@tanstack/start-plugin-core@1.171.50": "tooling/patches/@tanstack%2Fstart-plugin-core@1.171.50.patch",
   },
   "overrides": {
     "cross-spawn": "7.1.2",

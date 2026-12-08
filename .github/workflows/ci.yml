@@ -21,15 +21,17 @@ jobs:
         with:
           bun-version: "1.4.5"
       - name: Install frozen dependencies
-        run: bun install --frozen-lockfile
+        run: |
+          bun install --cwd frontend --frozen-lockfile
+          bun install --cwd backend --frozen-lockfile
       - name: Generate routes and build the app
         run: |
-          bun run build
+          bun run --cwd frontend build
           node --check frontend/routeTree.gen.js
       - name: Lint
-        run: bun run lint
+        run: bun run --cwd frontend lint
       - name: Run automated tests
-        run: bun run test
+        run: bun run --cwd frontend test
 
   containers:
     name: Docker build and Compose smoke test

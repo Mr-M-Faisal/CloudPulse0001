@@ -1,7 +1,5 @@
 .git
-.github/*
-!.github/patches
-!.github/patches/**
+.github
 **/.env
 **/.env.*
 **/*.env

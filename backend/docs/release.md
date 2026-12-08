@@ -12,15 +12,16 @@
 Use Node 24 and the pinned Bun version from CI. An optional, Git-ignored `backend/config/.env.production.local` can supply the production-shaped settings. The release command also accepts settings from its process environment. Keep the database URI, auth secret, and SMTP password in the approved secret store and out of the repository and deployment bundle.
 
 ```powershell
-bun install --frozen-lockfile
-bun run build
-bun run lint
-bun run test
-bun run release:check
-bun run release:check --connect
+bun install --cwd frontend --frozen-lockfile
+bun install --cwd backend --frozen-lockfile
+bun run --cwd frontend build
+bun run --cwd frontend lint
+bun run --cwd frontend test
+bun run --cwd backend release:check
+bun run --cwd backend release:check --connect
 ```
 
-Use `bun run release:check --connect --require-email` if email is a launch requirement. The command checks the HTTPS origin, signing secret length, MongoDB TLS configuration, proxy subnets, and SMTP settings. The connection mode pings MongoDB and verifies the configured SMTP transport. SMTP verification checks TLS and authentication. Confirm sender acceptance and inbox delivery by exercising an outage and recovery with an approved test recipient.
+Use `bun run --cwd backend release:check --connect --require-email` if email is a launch requirement. The command checks the HTTPS origin, signing secret length, MongoDB TLS configuration, proxy subnets, and SMTP settings. The connection mode pings MongoDB and verifies the configured SMTP transport. SMTP verification checks TLS and authentication. Confirm sender acceptance and inbox delivery by exercising an outage and recovery with an approved test recipient.
 
 ## Web and worker configuration
 
